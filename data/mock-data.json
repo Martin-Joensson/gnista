@@ -1,0 +1,64 @@
+{
+  "inspiration_posts": [
+    {
+      "id": "123e4567-e89b-12d3-a456-426614174000",
+      "user_id": "1398f920-8035-1c57-01a3-235790239107",
+      "title": "Chicken Meat!",
+      "content": "Haari Kukkonnens nya satiriska danspjäs 'Chicken Meat' kommer till Stockholm i våras.",
+      "imageUrl": "",
+      "externalUrl": "",
+      "sourceType": "user",
+      "tags": ["dans", "event"],
+      "created_at": "2026-12-07T10:58:45+01:00",
+      "edited_at": "2026-12-07T10:58:45+01:00"
+    },
+    {
+      "id": "19a03e29-7f98-d482-30d8-1763b84d2609",
+      "user_id": "1398f920-8035-1c57-01a3-235790239107",
+      "title": "Nerikomi sommarkurs var väldigt populärt",
+      "content": "",
+      "imageUrl": "",
+      "externalUrl": "",
+      "sourceType": "user",
+      "tags": ["keramik", "kurs", "trend"],
+      "created_at": "2026-12-07T11:48:25+01:00",
+      "edited_at": "2026-12-07T11:48:25+01:00"
+    },
+    {
+      "id": "78a93200-0012-1222-72f9-1378eee72910",
+      "user_id": "1398f920-8035-1c57-01a3-235790239107",
+      "title": "",
+      "content": "",
+      "imageUrl": "../public/Screenshot_20261207_133255_Pinterest~2.jpg",
+      "externalUrl": "",
+      "sourceType": "user",
+      "tags": ["pinterest", "reklam", "Sabrina Carpenter"],
+      "created_at": "2026-12-07T11:48:25+01:00",
+      "edited_at": "2026-12-07T11:48:25+01:00"
+    },
+    {
+      "id": "2011e208-1920-2102-1a00-102939ab7108",
+      "user_id": "1398f920-8035-1c57-01a3-235790239107",
+      "title": "",
+      "content": "",
+      "imageUrl": "public/Screenshot_20261207_131723_Facebook~2.jpg",
+      "externalUrl": "",
+      "sourceType": "user",
+      "tags": ["facebook", "reklam", "shark"],
+      "created_at": "2026-12-07T11:48:25+01:00",
+      "edited_at": "2026-12-07T11:48:25+01:00"
+    },
+    {
+      "id": "20aa3993-390a-0084-2334-22240750e289",
+      "user_id": "7e208f75-7f20-9a47-7438-e0285702fe44",
+      "title": "Teckenspråk, Medborgarskolan: ett annorlunda och praktiskt språkval.",
+      "content": "Kursen passar dig utan förkunskaper. Du lär dig grundläggande tecken och övar praktiskt vardagsspråk. Det ingår också ett teoripass om teckenspråkets historia. Kursen hålls på Molinsgatan 7 i Göteborg. Nästa listade start är tisdag 6 april 2027 kl. 18.00–19.30, med fem tillfällen. Priset är 1 795 kr. Startdatumet kan ändras, så kontrollera kursidan för aktuell information",
+      "imageUrl": "",
+      "externalUrl": "https://www.medborgarskolan.se/arrangemang-sok/teckensprak-nyborjare-1525829/",
+      "sourceType": "ai",
+      "tags": ["språk", "kurs", "ai"],
+      "created_at": "2026-12-07T13:04:51+01:00",
+      "edited_at": "2026-12-07T13:04:51+01:00"
+    }
+  ]
+}
