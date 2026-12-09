@@ -8,9 +8,9 @@ export default function InspirationViewCards({
   posts,
 }: InspirationViewCardsProps) {
   return (
-    <section className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    <section className="grid grid-cols-2 gap-4 m-4">
       {posts.map((post) => (
-        <Card post={post} />
+        <Card key={post.id} post={post} />
       ))}
     </section>
   );
@@ -23,19 +23,45 @@ interface CardProps {
 function Card({ post }: CardProps) {
   const { title, content, imageUrl, externalUrl, sourceType, tags } = post;
   return (
-    <article className="has-[.main-link:hover]:outline-2 has-[.main-link:focus-visible]:outline-2">
-      <a
-        href={"#"}
-        className="main-link after:absolute after:inset-0 focus-visible:outline-0"
-      >
-        <h2>{title}</h2>
-      </a>
-      <img src={imageUrl} loading="lazy" />
-      <p>{content}</p>
-      <a href={externalUrl} target="_blank" className="external-link"></a>
-      <div className="tags">
+    <article className="@container flex flex-col">
+      <div className="relative -top-8 flex flex-col justify-start | bg-surface border border-contrast rounded-3xl | has-[.main-link:hover]:outline-2 has-[.main-link:focus-visible]:outline-2">
+        <div className="relative">
+          <h2 className="font-heading-1 text-fluid-4xl relative z-10">
+            {title}
+          </h2>
+          {imageUrl && (
+            <img
+              src={imageUrl}
+              loading="lazy"
+              className="relative w-full h-auto object-cover z-0"
+            />
+          )}
+        </div>
+        <p className="text-near-black px-4">{content}</p>
+        {externalUrl && (
+          <a
+            href={externalUrl}
+            target="_blank"
+            className="font-heading-1 text-contrast inline-fit self-end px-4 py-2"
+          >
+            External Link →
+          </a>
+        )}
+        <a
+          href={"#"}
+          className="main-link after:absolute after:inset-0 focus-visible:outline-0 z-10"
+        ></a>
+      </div>
+      <div className="order-first flex gap-1 justify-end items-end mx-4 z-10">
         {tags.map((tag) => (
-          <span>{tag}</span>
+          <div
+            key={tag}
+            className="flex flex-col justify-center block-full bg-near-black border border-contrast rounded-2xl"
+          >
+            <div className="text-near-white text-center inline-min px-4 py-1 font-heading-1 writing-sideways-lr">
+              {tag}
+            </div>
+          </div>
         ))}
       </div>
     </article>
