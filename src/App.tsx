@@ -1,4 +1,3 @@
-import "./App.css";
 import InspirationViewCards from "./components/InspirationViewCards";
 import data from "../data/mock-data.json";
 
