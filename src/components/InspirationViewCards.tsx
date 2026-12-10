@@ -53,7 +53,7 @@ function Card({ post }: CardProps) {
           <a
             href={externalUrl}
             target="_blank"
-            className="font-heading-1 text-sm text-contrast inline-fit self-end px-4 py-2"
+            className="link font-heading-1 text-sm text-contrast inline-fit self-end px-4 py-2 z-20"
           >
             External Link →
           </a>
