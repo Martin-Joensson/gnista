@@ -29,10 +29,13 @@ function Card({ post }: CardProps) {
           <div
             className={`${imageUrl ? "absolute" : "relative"} w-full bg-linear-to-t from-black ${!content && !externalUrl && "rounded-b-3xl"}`}
           >
-            <h2 className="font-heading-1 text-fluid-4xl z-10 p-4 my-4 border-be-2 border-gnista-orange">
+            <h2
+              className={`font-heading-1 text-fluid-5xl z-10 p-4 mbe-1.5 border-be-2 border-gnista-orange ${!content && !externalUrl && "rounded-b-2xl"}`}
+            >
               {title}
             </h2>
           </div>
+
           {imageUrl && (
             <img
               src={imageUrl}
@@ -41,28 +44,34 @@ function Card({ post }: CardProps) {
             />
           )}
         </header>
-        {content && <p className="text-near-black px-8 py-8">{content}</p>}
+
+        {content && (
+          <p className="text-fluid-md text-near-black px-8 py-8">{content}</p>
+        )}
+
         {externalUrl && (
           <a
             href={externalUrl}
             target="_blank"
-            className="font-heading-1 text-contrast inline-fit self-end px-4 py-2"
+            className="font-heading-1 text-sm text-contrast inline-fit self-end px-4 py-2"
           >
             External Link →
           </a>
         )}
+
         <a
           href={"#"}
           className="main-link after:absolute after:inset-0 focus-visible:outline-0 z-10"
         ></a>
       </div>
+
       <div className="order-first flex gap-1 justify-end items-end mx-4 z-10">
         {tags.map((tag) => (
           <div
             key={tag}
             className="flex flex-col justify-center block-full bg-near-black border border-contrast rounded-2xl"
           >
-            <div className="text-near-white text-center inline-min px-4 py-1 font-heading-1 writing-sideways-lr">
+            <div className="font-heading-1 writing-sideways-lr text-sm text-near-white text-center inline-min px-4 py-1">
               {tag}
             </div>
           </div>
