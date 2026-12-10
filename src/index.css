@@ -117,4 +117,6 @@ h5,
 h6 {
   text-wrap: balance;
   line-height: 1.4;
+  overflow-wrap: break-word;
+  hyphens: manual;
 }
