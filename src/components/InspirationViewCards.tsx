@@ -21,23 +21,27 @@ interface CardProps {
 }
 
 function Card({ post }: CardProps) {
-  const { title, content, imageUrl, externalUrl, sourceType, tags } = post;
+  const { title, content, imageUrl, externalUrl, tags } = post;
   return (
     <article className="@container flex flex-col">
       <div className="relative -top-8 flex flex-col justify-start | bg-surface border border-contrast rounded-3xl | has-[.main-link:hover]:outline-2 has-[.main-link:focus-visible]:outline-2">
-        <div className="relative">
-          <h2 className="font-heading-1 text-fluid-4xl relative z-10">
-            {title}
-          </h2>
+        <header className="relative flex items-end">
+          <div
+            className={`${imageUrl ? "absolute" : "relative"} w-full bg-linear-to-t from-black ${!content && !externalUrl && "rounded-b-3xl"}`}
+          >
+            <h2 className="font-heading-1 text-fluid-4xl z-10 p-4 my-4 border-be-2 border-gnista-orange">
+              {title}
+            </h2>
+          </div>
           {imageUrl && (
             <img
               src={imageUrl}
               loading="lazy"
-              className="relative w-full h-auto object-cover z-0"
+              className={`relative w-full h-full object-cover order-first z-0 rounded-t-3xl ${!content && !externalUrl && "rounded-b-3xl"}`}
             />
           )}
-        </div>
-        <p className="text-near-black px-4">{content}</p>
+        </header>
+        {content && <p className="text-near-black px-8 py-8">{content}</p>}
         {externalUrl && (
           <a
             href={externalUrl}
