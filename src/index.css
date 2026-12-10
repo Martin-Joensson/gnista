@@ -121,6 +121,22 @@ h6 {
   hyphens: manual;
 }
 
+.mx-fluid {
+  margin-inline: clamp(1rem, 4cqi, 6rem);
+}
+
+.mx-fluid-xl {
+  margin-inline: clamp(2rem, 8cqi, 12rem);
+}
+
+.px-fluid {
+  padding-inline: clamp(0.5rem, 2cqi, 3rem);
+}
+
+.px-fluid-xl {
+  padding-inline: clamp(2rem, 8cqi, 12rem);
+}
+
 .link {
   &:focus-visible {
     outline: none;

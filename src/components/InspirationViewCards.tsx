@@ -46,7 +46,9 @@ function Card({ post }: CardProps) {
         </header>
 
         {content && (
-          <p className="text-fluid-md text-near-black px-8 py-8">{content}</p>
+          <p className="text-fluid-md text-near-black px-fluid-xl py-8">
+            {content}
+          </p>
         )}
 
         {externalUrl && (
