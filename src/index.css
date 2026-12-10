@@ -1,27 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --gnista-orange: oklch(0.6951 0.2 38.29); /* Light mode pop accent */
+  --gnista-blue: oklch(0.756359 0.143462 237.1736); /* Dark mode pop accent */
+  --stone: oklch(0.8008 0.0226 83.26); /* Main accent color */
+  --sage: oklch(0.6429 0.0247 126.43); /* Subtle contrast */
+  --surface-beige: oklch(0.9183 0.0207 81.78); /* Raised surfaces and cards */
+  --near-black: oklch(0.2737 0.0109 114.8);
+  --near-white: oklch(0.9553 0.0111 89.72);
+  --light-background: oklch(0.9553 0.0111 89.72); /* Background colour */
+  --dark-background: oklch(0.2487 0.0063 134.95); /* Backround color */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+  color: light-dark(var(--near-black), var(--near-white));
+  background: light-dark(var(--light-background), var(--dark-background));
+
+  --sans: Poppins, sans-serif;
+  --heading-1: "Bagel Fat One", sans-serif;
+  --heading-2: Arvo, sans-serif;
+  --heading-3: Arvo, sans-serif;
+  --heading-4: Arvo, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -32,24 +35,42 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+@theme inline {
+  --font-heading-1: var(--heading-1);
+  --font-heading-2: var(--heading-2);
+  --font-heading-3: var(--heading-3);
+  --font-heading-4: var(--heading-4);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  /* Semantic colors */
+  --color-pop: light-dark(var(--gnista-orange), var(--gnista-blue));
+  --color-accent: var(--stone);
+  --color-contrast: var(--sage);
+  --color-surface: var(--surface-beige);
+  --color-text: light-dark(var(--near-black), var(--near-white));
+  --color-bg: light-dark(var(--light-background), var(--dark-background));
+
+  /* Theme colors (Where semantic has light and dark version) */
+  --color-gnista-orange: var(--gnista-orange);
+  --color-gnista-blue: var(--gnista-blue);
+  --color-near-black: var(--near-black);
+  --color-near-white: var(--near-white);
+  --color-light-background: var(--light-background);
+  --color-dark-background: var(--dark-background);
+
+  --text-fluid-sm: clamp(0.4rem, 0.8cqi + 0.4rem, 2rem);
+  --text-fluid-md: clamp(0.6rem, 1cqi + 0.4rem, 2rem);
+  --text-fluid-lg: clamp(0.8rem, 1.2cqi + 0.4rem, 2rem);
+  --text-fluid-xl: clamp(1rem, 2cqi + 0.4rem, 4rem);
+  --text-fluid-2xl: clamp(1rem, 4cqi + 0.4rem, 8rem);
+  --text-fluid-3xl: clamp(1rem, 6cqi + 0.6rem, 12rem);
+  --text-fluid-4xl: clamp(1rem, 8cqi + 0.8rem, 16rem);
+  --text-fluid-5xl: clamp(2rem, 10cqi + 1rem, 20rem);
+  --text-fluid-6xl: clamp(2rem, 12cqi + 1.2rem, 24rem);
+  --text-fluid-7xl: clamp(2rem, 14cqi + 1.4rem, 28rem);
+  --text-fluid-8xl: clamp(3rem, 16cqi + 1.6rem, 32rem);
+  --text-fluid-9xl: clamp(3rem, 18cqi + 1.8rem, 36rem);
 }
 
 #root {
@@ -68,46 +89,6 @@ body {
   margin: 0;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
 p {
   margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
