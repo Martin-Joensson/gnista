@@ -6,8 +6,9 @@
   --stone: oklch(0.8008 0.0226 83.26); /* Main accent color */
   --sage: oklch(0.6429 0.0247 126.43); /* Subtle contrast */
   --surface-beige: oklch(0.9183 0.0207 81.78); /* Raised surfaces and cards */
+  --surface-charcoal: oklch(0.4266 0.0147 96.67); /* Raised surfaces, cards */
   --near-black: oklch(0.2737 0.0109 114.8);
-  --near-white: oklch(0.9553 0.0111 89.72);
+  --near-white: oklch(0.9885 0.0098 87.47);
   --light-background: oklch(0.9553 0.0111 89.72); /* Background colour */
   --dark-background: oklch(0.2487 0.0063 134.95); /* Backround color */
 
@@ -46,13 +47,15 @@
   --color-pop: light-dark(var(--gnista-orange), var(--gnista-blue));
   --color-accent: var(--stone);
   --color-contrast: var(--sage);
-  --color-surface: var(--surface-beige);
+  --color-surface: light-dark(var(--surface-beige), var(--surface-charcoal));
   --color-text: light-dark(var(--near-black), var(--near-white));
   --color-bg: light-dark(var(--light-background), var(--dark-background));
 
   /* Theme colors (Where semantic has light and dark version) */
   --color-gnista-orange: var(--gnista-orange);
   --color-gnista-blue: var(--gnista-blue);
+  --color-surface-beige: var(--surface-beige);
+  --color-surface-charcoal: var(--surface-charcoal);
   --color-near-black: var(--near-black);
   --color-near-white: var(--near-white);
   --color-light-background: var(--light-background);
