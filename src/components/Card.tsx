@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { InspirationPost } from "../types/types";
 
 interface CardProps {
@@ -24,58 +25,61 @@ export const Card = ({ post }: CardProps) => {
   const fallbackBackground = getFallbackBackground(id);
 
   return (
-    <article className="@container">
-      <div className="overflow-hidden rounded-2xl border border-contrast bg-surface">
-        {/* Image section */}
-        <header
-          className="flex min-h-60 flex-col h-full justify-between bg-cover bg-center  bg-no-repeat"
-          style={{
-            backgroundImage: imageUrl
-              ? `linear-gradient(to top, rgb(0 0 0 / 0.7), transparent 90%), url("${imageUrl}")`
-              : fallbackBackground,
-          }}
-        >
-          <div className="flex justify-between min-h-60">
-            {/* Tags */}
-            <div className="flex flex-col flex-wrap gap-1 p-2">
-              {tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-2xl border border-contrast bg-near-black px-3 py-1 text-center text-fluid-sm uppercase text-near-white"
-                >
-                  {tag}
-                </span>
-              ))}
+    <Link to={`/inspirations/${id}`}>
+      <article className="@container ">
+        <div className="overflow-hidden hover:translate-x-1 hover:translate-y-1 transition-all duration-200 hover:border-pop rounded-2xl border border-contrast bg-surface">
+          {/* Image section */}
+          <header
+            className="flex min-h-60 flex-col h-full justify-between bg-cover bg-center  bg-no-repeat"
+            style={{
+              backgroundImage: imageUrl
+                ? `linear-gradient(to top, rgb(0 0 0 / 0.7), transparent 90%), url("${imageUrl}")`
+                : fallbackBackground,
+            }}
+          >
+            <div className="flex flex-col justify-between min-h-60">
+              {/* Tags */}
+              <div className="flex flex-wrap gap-1 p-2">
+                {tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-2xl border border-contrast bg-near-black px-3 py-1 text-center text-fluid-sm uppercase text-near-white"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Title */}
+              <h2 className="p-4 font-heading-1 text-fluid-4xl text-near-white">
+                {title}
+              </h2>
             </div>
+            <hr className="w-full mb-3 border-2 border-gnista-orange" />
+          </header>
 
-            {/* Title */}
-            <h2 className="order-first self-end p-4 font-heading-1 text-fluid-4xl text-near-white">
-              {title}
-            </h2>
-          </div>
-          <hr className="w-full mb-3 border-2 border-gnista-orange" />
-        </header>
+          {/* Content section */}
+          {(content || externalUrl) && (
+            <div className="flex flex-col gap-4 p-4">
+              {content && (
+                <p className="text-fluid-md text-near-black">{content}</p>
+              )}
 
-        {/* Content section */}
-        {(content || externalUrl) && (
-          <div className="flex flex-col gap-4 p-4">
-            {content && (
-              <p className="text-fluid-md text-near-black">{content}</p>
-            )}
-
-            {externalUrl && (
-              <a
-                href={externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link self-end font-heading-1 text-sm text-contrast"
-              >
-                External Link →
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-    </article>
+              {externalUrl && (
+                <a
+                  href={externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="link self-end p-2 font-heading-1 text-sm text-contrast"
+                >
+                  External Link →
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </article>
+    </Link>
   );
 };
