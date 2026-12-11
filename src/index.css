@@ -23,7 +23,6 @@
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -71,13 +70,21 @@
   --text-fluid-7xl: clamp(2rem, 14cqi + 1.4rem, 28rem);
   --text-fluid-8xl: clamp(3rem, 16cqi + 1.6rem, 32rem);
   --text-fluid-9xl: clamp(3rem, 18cqi + 1.8rem, 36rem);
+
+  --writing-vertical-lr: vertical-lr;
+  --writing-vertical-rl: vertical-rl;
+  --writing-sideways-lr: sideways-lr;
+  --writing-sideways-rl: sideways-rl;
+}
+
+@utility writing-* {
+  writing-mode: --value(--writing-*);
 }
 
 #root {
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;
-  text-align: center;
   border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
@@ -85,10 +92,57 @@
   box-sizing: border-box;
 }
 
+/* Reset */
+
 body {
   margin: 0;
 }
 
 p {
   margin: 0;
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.mx-fluid {
+  margin-inline: clamp(1rem, 4cqi, 6rem);
+}
+
+.mx-fluid-xl {
+  margin-inline: clamp(2rem, 8cqi, 12rem);
+}
+
+.px-fluid {
+  padding-inline: clamp(0.5rem, 2cqi, 3rem);
+}
+
+.px-fluid-xl {
+  padding-inline: clamp(2rem, 8cqi, 12rem);
+}
+
+.link {
+  &:focus-visible {
+    outline: none;
+    text-decoration: underline;
+  }
+  &:hover {
+    text-decoration: underline;
+  }
 }

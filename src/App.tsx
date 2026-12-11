@@ -1,6 +1,9 @@
-import "./App.css";
+import InspirationViewCards from "./components/InspirationViewCards";
+import data from "../data/mock-data.json";
 
 function App() {
+  const posts = data.inspirationPosts;
+
   return (
     <>
       <div className="flex flex-col gap-4 m-4">
@@ -22,6 +25,7 @@ function App() {
         <p className="bg-near-white text-near-black">Near White</p>
         <p className="bg-light-background text-near-black">Light Background</p>
       </div>
+      <InspirationViewCards posts={posts} />
     </>
   );
 }
