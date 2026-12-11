@@ -7,6 +7,7 @@ export interface IntermingledItem {
   source_or_provider: string;
   creator_or_instructor: string | null;
   source_url: string | null;
+  image_url: string | null;
   summary: string | null;
   tags_and_elements: string[];
   year: number | null;
@@ -48,9 +49,9 @@ Extrahera resultaten till en enda, strikt formaterad JSON-array där kurser och 
 
 ### Strikt noggrannhet & regler för saknad data
 1. **Källförankring & Exakta webbadresser (Deep Links):** 
-   - Inkludera endast fakta, priser, längder, beskrivningar och webbadresser som uttryckligen anges i de hämtade källorna. Uppskatta, anta eller hitta inte på saknade uppgifter.
-   - Fältet \`source_url\` MÅSTE vara den **exakta, fullständiga djuplänken (URL:en)** till den specifika kurs- eller inspirationssidan där informationen hämtades (t.ex. \`https://www.folkuniversitetet.se/kurser-utbildningar/hantverk/keramik/...\`). 
-   - Ange ALDRIG bara en startsida eller rotdomän (t.ex. \`https://www.udemy.com\` eller \`https://pinterest.com\`). Om du inte har den exakta URL:en till den specifika undersidan ska \`source_url\` sättas till \`null\`, eller så ska objektet uteslutas.
+  - Inkludera endast fakta, priser, längder, beskrivningar och webbadresser som uttryckligen anges i de hämtade källorna. Uppskatta, anta eller hitta inte på saknade uppgifter.
+  - Fältet \`source_url\` MÅSTE vara den **exakta, fullständiga djuplänken (URL:en)** till den specifika kurs- eller inspirationssidan där informationen hämtades (t.ex. \`https://www.folkuniversitetet.se/kurser-utbildningar/hantverk/keramik/...\`). 
+  - Ange ALDRIG bara en startsida eller rotdomän (t.ex. \`https://www.udemy.com\` eller \`https://pinterest.com\`). Om du inte har den exakta URL:en till den specifika undersidan ska \`source_url\` sättas till \`null\`, eller så ska objektet uteslutas.
 2. **Språk:** Alla textvärden i JSON-filen (som \`summary\` och \`tags_and_elements\`) ska skrivas på **svenska** (översätt vid behov från engelska källor, men behåll originaltiteln i \`title\` om kursen eller verket är på engelska). Behåll alla JSON-nycklar på engelska.
 3. **Blandad ordning (Intermingling):** Gruppera INTE alla kurser först och all inspiration sist. Varva objekten (t.ex. kurs, inspiration, kurs, inspiration) eller para ihop inspiration med en relevant kurs som lär ut just den tekniken eller stilen.
 4. **Beräkning av pris per timme (gäller endast \`type: "course"\`):**
@@ -71,6 +72,7 @@ Returnera en array med objekt som följer exakt denna struktur. Alla objekt mås
     "source_or_provider": "string (obligatorisk - plattformens eller utgivarens namn, t.ex. 'Folkuniversitetet')",
     "creator_or_instructor": "string | null (kursledare, konstnär, författare eller studio)",
     "source_url": "string | null (OBLIGATORISKT om tillgänglig: den exakta fullständiga URL:en till den specifika undersidan där datan hämtades, ALDRIG bara startsidan)",
+    "image_url": "string | null (OBLIGATORISKT om tillgänglig: den exakta fullständiga URL:en till en bild som presenteras tillsammans med innehållet)",
     "summary": "string | null (kort beskrivning på svenska av innehållet eller verket)",
     "tags_and_elements": ["string (nyckelord, tekniker eller stilar på svenska)"],
     "year": "number | null (relevant årtal för inspiration/verk, annars null)",
@@ -120,7 +122,7 @@ Hitta totalt **${count}** unika resultat (ungefär hälften kurser och hälften 
     URL.revokeObjectURL(url);
   };
 
-  // Validate that the URL is HTTP/HTTPS and actually has a subpath (not just a root homepage)
+  // Validate that the URL is HTTP/HTTPS and has a subpath (not just a root homepage)
   const getSafeExternalUrl = (url: string | null): string | null => {
     if (!url) return null;
     try {
@@ -177,6 +179,7 @@ Hitta totalt **${count}** unika resultat (ungefär hälften kurser och hälften 
         <div style={{ marginTop: "2rem", display: "grid", gap: "1rem" }}>
           {results.map((item, idx) => {
             const safeUrl = getSafeExternalUrl(item.source_url);
+            const safeImageUrl = getSafeExternalUrl(item.image_url);
 
             return (
               <div
@@ -186,84 +189,108 @@ Hitta totalt **${count}** unika resultat (ungefär hälften kurser och hälften 
                   borderLeft: `4px solid ${item.type === "course" ? "#2563eb" : "#d97706"}`,
                   padding: "1rem",
                   borderRadius: "6px",
+                  display: "flex",
+                  gap: "1rem",
+                  alignItems: "flex-start",
                 }}
               >
-                <span
-                  style={{
-                    fontSize: "0.75rem",
-                    fontWeight: "bold",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {item.type === "course" ? "Kurs" : "Inspiration"} •{" "}
-                  {item.source_or_provider}
-                </span>
-                <h4 style={{ margin: "0.25rem 0" }}>{item.title}</h4>
-                {item.summary && (
-                  <p style={{ fontSize: "0.9rem", color: "#52525b" }}>
-                    {item.summary}
-                  </p>
-                )}
-
-                {item.type === "course" && item.total_price !== null && (
-                  <p style={{ fontSize: "0.85rem", fontWeight: 500 }}>
-                    Pris: {item.total_price} {item.currency}
-                    {item.price_per_hour
-                      ? ` (${item.price_per_hour} ${item.currency}/tim)`
-                      : ""}
-                  </p>
-                )}
-
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "0.4rem",
-                    flexWrap: "wrap",
-                    marginTop: "0.5rem",
-                  }}
-                >
-                  {item.tags_and_elements.map((tag, i) => (
-                    <span
-                      key={i}
-                      style={{
-                        background: "#f4f4f5",
-                        padding: "2px 8px",
-                        borderRadius: "12px",
-                        fontSize: "0.75rem",
-                      }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {safeUrl ? (
-                  <div style={{ marginTop: "0.65rem" }}>
-                    <a
-                      href={safeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        fontSize: "0.85rem",
-                        color: "#2563eb",
-                        textDecoration: "underline",
-                        wordBreak: "break-all",
-                      }}
-                    >
-                      Öppna specifik sida ({safeUrl}) ↗
-                    </a>
-                  </div>
-                ) : (
-                  <p
+                {safeImageUrl && (
+                  <img
+                    src={safeImageUrl}
+                    alt={item.title}
+                    onError={(e) => {
+                      // Dölj bilden automatiskt om länken är trasig eller blockeras av hotlinking
+                      e.currentTarget.style.display = "none";
+                    }}
                     style={{
-                      marginTop: "0.65rem",
-                      fontSize: "0.8rem",
-                      color: "#a1a1aa",
+                      width: "120px",
+                      height: "120px",
+                      objectFit: "cover",
+                      borderRadius: "6px",
+                      flexShrink: 0,
+                      background: "#f4f4f5",
+                    }}
+                  />
+                )}
+
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <span
+                    style={{
+                      fontSize: "0.75rem",
+                      fontWeight: "bold",
+                      textTransform: "uppercase",
                     }}
                   >
-                    Ingen exakt undersida tillgänglig
-                  </p>
-                )}
+                    {item.type === "course" ? "Kurs" : "Inspiration"} •{" "}
+                    {item.source_or_provider}
+                  </span>
+                  <h4 style={{ margin: "0.25rem 0" }}>{item.title}</h4>
+                  {item.summary && (
+                    <p style={{ fontSize: "0.9rem", color: "#52525b" }}>
+                      {item.summary}
+                    </p>
+                  )}
+
+                  {item.type === "course" && item.total_price !== null && (
+                    <p style={{ fontSize: "0.85rem", fontWeight: 500 }}>
+                      Pris: {item.total_price} {item.currency}
+                      {item.price_per_hour
+                        ? ` (${item.price_per_hour} ${item.currency}/tim)`
+                        : ""}
+                    </p>
+                  )}
+
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "0.4rem",
+                      flexWrap: "wrap",
+                      marginTop: "0.5rem",
+                    }}
+                  >
+                    {item.tags_and_elements.map((tag, i) => (
+                      <span
+                        key={i}
+                        style={{
+                          background: "#f4f4f5",
+                          padding: "2px 8px",
+                          borderRadius: "12px",
+                          fontSize: "0.75rem",
+                        }}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {safeUrl ? (
+                    <div style={{ marginTop: "0.65rem" }}>
+                      <a
+                        href={safeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          fontSize: "0.85rem",
+                          color: "#2563eb",
+                          textDecoration: "underline",
+                          wordBreak: "break-all",
+                        }}
+                      >
+                        Öppna specifik sida ({safeUrl}) ↗
+                      </a>
+                    </div>
+                  ) : (
+                    <p
+                      style={{
+                        marginTop: "0.65rem",
+                        fontSize: "0.8rem",
+                        color: "#a1a1aa",
+                      }}
+                    >
+                      Ingen exakt undersida tillgänglig
+                    </p>
+                  )}
+                </div>
               </div>
             );
           })}
