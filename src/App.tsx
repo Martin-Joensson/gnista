@@ -1,11 +1,13 @@
 import InspirationViewCards from "./components/InspirationViewCards";
 import data from "../data/mock-data.json";
+import { MasonryGrid } from "./components/MasonaryGrid";
 
 function App() {
   const posts = data.inspirationPosts;
 
   return (
     <>
+      <MasonryGrid posts={posts} />
       <div className="flex flex-col gap-4 m-4">
         <h1 className="font-heading-1 text-5xl">Styles</h1>
         <h2 className="font-heading-1 text-4xl">Heading 1 - Bagel Fat One</h2>
