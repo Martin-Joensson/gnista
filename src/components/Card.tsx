@@ -4,66 +4,77 @@ interface CardProps {
   post: InspirationPost;
 }
 
+const fallbackBackgrounds = [
+  "linear-gradient(135deg, #E8A87C, #B86B55)",
+  "linear-gradient(135deg, #8DAA91, #435E50)",
+  "linear-gradient(135deg, #D6B5A8, #A47782)",
+  "linear-gradient(135deg, #E6C77A, #B77B45)",
+  "linear-gradient(135deg, #9BAEC8, #586D91)",
+];
+
+const getFallbackBackground = (id: string) => {
+  const hash = [...id].reduce((acc, char) => acc + char.charCodeAt(0), 0);
+
+  return fallbackBackgrounds[hash % fallbackBackgrounds.length];
+};
+
 export const Card = ({ post }: CardProps) => {
-  const { title, content, imageUrl, externalUrl, tags } = post;
-  console.log(post);
+  const { id, title, content, imageUrl, externalUrl, tags } = post;
+
+  const fallbackBackground = getFallbackBackground(id);
 
   return (
-    <article className="@container flex flex-col">
-      <div className="relative  overflow-hidden flex flex-col justify-start | bg-surface border border-contrast rounded-3xl | has-[.main-link:hover]:outline-2 has-[.main-link:focus-visible]:outline-2">
-        <header className="relative flex items-end">
-          <div
-            className={`${imageUrl ? "absolute" : "relative"} w-full bg-linear-to-t from-near-black ${!content && !externalUrl && "rounded-b-3xl"}`}
-          >
-            <h2
-              className={`font-heading-1 text-fluid-4xl z-10 p-4 mbe-1.5 border-be-2 border-gnista-orange ${!content && !externalUrl}`}
-            >
+    <article className="@container">
+      <div className="overflow-hidden rounded-2xl border border-contrast bg-surface">
+        {/* Image section */}
+        <header
+          className="flex min-h-60 flex-col h-full justify-between bg-cover bg-center  bg-no-repeat"
+          style={{
+            backgroundImage: imageUrl
+              ? `linear-gradient(to top, rgb(0 0 0 / 0.7), transparent 90%), url("${imageUrl}")`
+              : fallbackBackground,
+          }}
+        >
+          <div className="flex justify-between min-h-60">
+            {/* Tags */}
+            <div className="flex flex-col flex-wrap gap-1 p-2">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-2xl border border-contrast bg-near-black px-3 py-1 text-center text-fluid-sm uppercase text-near-white"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* Title */}
+            <h2 className="order-first self-end p-4 font-heading-1 text-fluid-4xl text-near-white">
               {title}
             </h2>
           </div>
-
-          {imageUrl && (
-            <img
-              src={imageUrl}
-              loading="lazy"
-              className={`relative w-full object-cover order-first z-0 rounded-t-3xl ${!content && !externalUrl && "rounded-b-3xl"}`}
-            />
-          )}
+          <hr className="w-full mb-3 border-2 border-gnista-orange" />
         </header>
 
-        {content && (
-          <p className="text-fluid-md text-near-black px-fluid-xl py-8">
-            {content}
-          </p>
-        )}
+        {/* Content section */}
+        {(content || externalUrl) && (
+          <div className="flex flex-col gap-4 p-4">
+            {content && (
+              <p className="text-fluid-md text-near-black">{content}</p>
+            )}
 
-        {externalUrl && (
-          <a
-            href={externalUrl}
-            target="_blank"
-            className="link font-heading-1 text-sm text-contrast inline-fit self-end px-4 py-2 z-20"
-          >
-            External Link →
-          </a>
-        )}
-
-        <a
-          href={"#"}
-          className="main-link after:absolute after:inset-0 focus-visible:outline-0 z-10"
-        ></a>
-      </div>
-
-      <div className="flex hidden gap-1 justify-end items-end mx-4 z-10">
-        {tags.map((tag) => (
-          <div
-            key={tag}
-            className="flex flex-col justify-center block-full bg-near-black border border-contrast rounded-2xl"
-          >
-            <div className="font-heading-1 writing-sideways-lr text-sm text-near-white text-center inline-min px-4 py-1">
-              {tag}
-            </div>
+            {externalUrl && (
+              <a
+                href={externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link self-end font-heading-1 text-sm text-contrast"
+              >
+                External Link →
+              </a>
+            )}
           </div>
-        ))}
+        )}
       </div>
     </article>
   );
