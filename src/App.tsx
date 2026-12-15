@@ -17,9 +17,12 @@ function App() {
       <div className="*:p-4">
         <p className="bg-pop">Pop</p>
         <p className="bg-accent">Accent</p>
+        <p className="bg-contrast">Contrast</p>
         <p className="bg-surface">Surface</p>
         <p className="bg-gnista-orange">Gnista Orange</p>
         <p className="bg-gnista-blue text-near-black">Gnista Blue</p>
+        <p className="bg-surface-beige">Surface Beige</p>
+        <p className="bg-surface-charcoal">Surface Charcoal</p>
         <p className="bg-near-black text-near-white">Near Black</p>
         <p className="bg-dark-background text-near-white">Dark Background</p>
         <p className="bg-near-white text-near-black">Near White</p>
