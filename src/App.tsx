@@ -1,5 +1,6 @@
 import InspirationViewCards from "./components/InspirationViewCards";
 import data from "../data/mock-data.json";
+import TestPreprocess from "./components/TestPreprocess";
 
 function App() {
   const posts = data.inspirationPosts;
@@ -29,6 +30,7 @@ function App() {
         <p className="bg-light-background text-near-black">Light Background</p>
       </div>
       <InspirationViewCards posts={posts} />
+      <TestPreprocess />
     </>
   );
 }
