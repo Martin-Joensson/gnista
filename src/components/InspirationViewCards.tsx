@@ -24,13 +24,13 @@ function Card({ post }: CardProps) {
   const { title, content, imageUrl, externalUrl, tags } = post;
   return (
     <article className="@container flex flex-col">
-      <div className="relative -top-8 flex flex-col justify-start | bg-surface border border-contrast rounded-3xl | has-[.main-link:hover]:outline-2 has-[.main-link:focus-visible]:outline-2">
+      <div className="relative -top-8 flex flex-col justify-start | bg-surface border border-contrast rounded-3xl | has-[.main-link:hover]:outline-2 has-[.main-link:focus-visible]:outline-2 outline-pop">
         <header className="relative flex items-end">
           <div
-            className={`${imageUrl ? "absolute" : "relative"} w-full bg-linear-to-t from-black ${!content && !externalUrl && "rounded-b-3xl"}`}
+            className={`${imageUrl ? "absolute" : "relative"} w-full bg-linear-to-t from-near-black ${!content && !externalUrl && "rounded-b-3xl"}`}
           >
             <h2
-              className={`font-heading-1 text-fluid-5xl z-10 p-4 mbe-1.5 border-be-2 border-gnista-orange ${!content && !externalUrl && "rounded-b-2xl"}`}
+              className={`font-heading-1 text-fluid-5xl text-near-white z-10 p-4 mbe-1.5 border-be-2 border-gnista-orange ${!content && !externalUrl && "rounded-b-2xl"}`}
             >
               {title}
             </h2>
@@ -45,11 +45,7 @@ function Card({ post }: CardProps) {
           )}
         </header>
 
-        {content && (
-          <p className="text-fluid-md text-near-black px-fluid-xl py-8">
-            {content}
-          </p>
-        )}
+        {content && <p className="text-fluid-md px-fluid-xl py-8">{content}</p>}
 
         {externalUrl && (
           <a
