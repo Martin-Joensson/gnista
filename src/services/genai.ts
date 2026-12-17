@@ -17,6 +17,7 @@ export const courseSchema: GenaiDataSchema = {
     price: { type: "number" },
     hours: { type: "number" },
     dates: { type: "array", items: { type: "string" } },
+    place: { type: "string" },
     imgUrls: { type: "array", items: { type: "string" } },
     tags: { type: "array", items: { type: "string" } },
   },
