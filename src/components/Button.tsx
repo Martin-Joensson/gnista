@@ -1,10 +1,8 @@
-interface TestStructuredOutputProps {
+interface ButtonProps {
   onClick: () => void;
 }
 
-export default function TestStructuredOutput({
-  onClick,
-}: TestStructuredOutputProps) {
+export default function Button({ onClick }: ButtonProps) {
   return (
     <div>
       <button className="border p-4 hover:bg-pop" onClick={onClick}>
