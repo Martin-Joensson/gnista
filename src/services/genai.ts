@@ -1,0 +1,44 @@
+import { GoogleGenAI } from "@google/genai";
+
+const model = "gemini-3.5-flash-lite";
+
+export interface GenaiDataSchema {
+  type: string;
+  properties: { [key: string]: { type: string; items?: { type: string } } };
+  required: string[];
+}
+
+export const courseSchema: GenaiDataSchema = {
+  type: "object",
+  properties: {
+    title: { type: "string" },
+    description: { type: "string" },
+    instructor: { type: "string" },
+    price: { type: "number" },
+    hours: { type: "number" },
+    dates: { type: "array", items: { type: "string" } },
+    imgUrls: { type: "array", items: { type: "string" } },
+    tags: { type: "array", items: { type: "string" } },
+  },
+  required: ["title", "description"],
+};
+
+// Generate structured JSON from text input, according to schema.
+export async function toJson(input: string, schema: GenaiDataSchema) {
+  console.log(`Using ${model}`);
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
+
+  const interaction = await ai.interactions.create({
+    model: model,
+    input: `Convert to json: ${input}.`,
+    response_format: {
+      type: "text",
+      mime_type: "application/json",
+      schema: schema,
+    },
+  });
+  const json = JSON.parse(interaction.output_text!);
+  return json;
+}
+
+// Quick start, Structured output: https://www.npmjs.com/package/@google/genai
