@@ -26,6 +26,7 @@ export const Home = () => {
       <section className="flex flex-col gap-4">
         <h2 className="font-heading-2 text-2xl">Gemini Find Courses</h2>
         <p>Click prompt to search for courses.</p>
+        <p> Results are sent to console log. They are garbage on free tier.</p>
         <Button onClick={promptLlmUrls} />
       </section>
       <section className="flex flex-col gap-4">
