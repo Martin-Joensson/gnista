@@ -25,6 +25,7 @@ export const courseSchema: GenaiDataSchema = {
 };
 
 // Generate structured JSON from text input, according to schema.
+// See "Quick start, Structured output": https://www.npmjs.com/package/@google/genai
 export async function toJson(input: string, schema: GenaiDataSchema) {
   console.log(`Using ${model}`);
   const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
@@ -42,4 +43,26 @@ export async function toJson(input: string, schema: GenaiDataSchema) {
   return json;
 }
 
-// Quick start, Structured output: https://www.npmjs.com/package/@google/genai
+export async function getUrls(input: string, amount: number) {
+  console.log(`Using ${model}`);
+  const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
+
+  const interaction = await ai.interactions.create({
+    model: model,
+    input: `${input} Return ${amount} urls.`,
+    response_format: {
+      type: "text",
+      mime_type: "application/json",
+      schema: {
+        type: "object",
+        properties: {
+          urls: { type: "string" },
+        },
+      },
+    },
+  });
+  const searchResults = JSON.parse(interaction.output_text!);
+  const metadata = { date_created: Date(), input: input };
+  searchResults.metadata = metadata;
+  return searchResults;
+}
