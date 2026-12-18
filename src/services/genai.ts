@@ -40,6 +40,13 @@ export async function toJson(input: string, schema: GenaiDataSchema) {
     },
   });
   const json = JSON.parse(interaction.output_text!);
+  const metadata = {
+    input: input,
+    usage: interaction.usage,
+    model: interaction.model,
+  };
+  json.metadata = metadata;
+
   return json;
 }
 
@@ -62,7 +69,12 @@ export async function getUrls(input: string, amount: number) {
     },
   });
   const searchResults = JSON.parse(interaction.output_text!);
-  const metadata = { date_created: Date(), input: input };
+  const metadata = {
+    date_created: Date(),
+    input: input,
+    usage: interaction.usage,
+    model: interaction.model,
+  };
   searchResults.metadata = metadata;
   return searchResults;
 }
