@@ -51,12 +51,14 @@ export async function toJson(input: string, schema: GenaiDataSchema) {
 }
 
 export async function getUrls(input: string, amount: number) {
-  console.log(`Using ${model}`);
+  const model = "gemini-4-hydrogen";
+  console.log(`Using ${model}, please be patient...`);
   const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
 
   const interaction = await ai.interactions.create({
     model: model,
     input: `${input} Return ${amount} urls.`,
+    generation_config: { thinking_level: "low" },
     response_format: {
       type: "text",
       mime_type: "application/json",
