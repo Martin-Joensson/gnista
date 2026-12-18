@@ -1,7 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
 
-const model = "gemini-3.5-flash-lite";
-
 export interface GenaiDataSchema {
   type: string;
   properties: { [key: string]: { type: string; items?: { type: string } } };
@@ -27,6 +25,7 @@ export const courseSchema: GenaiDataSchema = {
 // Generate structured JSON from text input, according to schema.
 // See "Quick start, Structured output": https://www.npmjs.com/package/@google/genai
 export async function toJson(input: string, schema: GenaiDataSchema) {
+  const model = "gemini-3.1-flash-lite";
   console.log(`Using ${model}`);
   const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
 
