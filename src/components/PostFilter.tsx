@@ -56,7 +56,7 @@ function PostFilter({ posts, onFilterChange }: PostFilterProps) {
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="border rounded px-3 py-2 hover:bg-gray-100"
+            className="border rounded px-3 py-2 hover:bg-contrast"
           >
             Clear
           </button>
@@ -69,12 +69,12 @@ function PostFilter({ posts, onFilterChange }: PostFilterProps) {
         onChange={(e) => handleDateChange(e.target.value)}
         className="border rounded px-3 py-2"
       >
-        <option value="all">All time</option>
-        <option value="7days">Last 7 days</option>
-        <option value="30days">Last 30 days</option>
-        <option value="2months">Last 2 months</option>
-        <option value="6months">Last 6 months</option>
-        <option value="1year">Last year</option>
+        <option value="all">Alla posts</option>
+        <option value="7days">Senaste 7 dagarna</option>
+        <option value="30days">Senaste 30 days</option>
+        <option value="2months">Senaste 2 månaderna</option>
+        <option value="6months">Senaste 6 månaderna</option>
+        <option value="1year">Senaste year</option>
       </select>
 
       {/* Tag buttons */}
@@ -83,8 +83,8 @@ function PostFilter({ posts, onFilterChange }: PostFilterProps) {
           onClick={clearFilters}
           className={
             selectedTags.length === 0
-              ? "active border px-2 py-1 rounded"
-              : " px-2 py-1 rounded"
+              ? "active border px-2 py-1 rounded hover:bg-contrast"
+              : " px-2 py-1 rounded hover:bg-contrast"
           }
         >
           All
@@ -96,8 +96,8 @@ function PostFilter({ posts, onFilterChange }: PostFilterProps) {
             onClick={() => toggleTag(tag)}
             className={
               selectedTags.includes(tag)
-                ? "active border px-2 py-1 rounded"
-                : " px-2 py-1 rounded"
+                ? "active border px-2 py-1 rounded hover:bg-contrast"
+                : " px-2 py-1 rounded hover:bg-contrast"
             }
           >
             {tag}

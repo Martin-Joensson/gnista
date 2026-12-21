@@ -4,7 +4,7 @@ function App() {
   return (
     <>
       <div>
-        <main className="grow">
+        <main className="grow p-4">
           <ContentRoutes />
         </main>
       </div>
