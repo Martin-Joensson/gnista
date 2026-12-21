@@ -3,12 +3,13 @@ import type { InspirationPost } from "../types/types";
 
 interface PostFilterProps {
   posts: InspirationPost[];
-  onFilterChange: (tags: string[]) => void;
+  onFilterChange: (tags: string[], dateRange: string) => void;
 }
 
 function PostFilter({ posts, onFilterChange }: PostFilterProps) {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
+    const [searchQuery, setSearchQuery] = useState("");
+      const [dateRange, setDateRange] = useState("all");
 
   const allTags = [...new Set(posts.flatMap((post) => post.tags))];
 
@@ -23,12 +24,20 @@ function PostFilter({ posts, onFilterChange }: PostFilterProps) {
       : [...selectedTags, tag];
 
     setSelectedTags(updatedTags);
-    onFilterChange(updatedTags);
+    onFilterChange(updatedTags, dateRange);
+  };
+    
+    
+  const handleDateChange = (value: string) => {
+    setDateRange(value);
+    onFilterChange(selectedTags, value);
   };
 
   const clearFilters = () => {
     setSelectedTags([]);
-    onFilterChange([]);
+    setDateRange("all");
+    setSearchQuery("");
+    onFilterChange([], "all");
   };
 
   return (
@@ -53,6 +62,20 @@ function PostFilter({ posts, onFilterChange }: PostFilterProps) {
           </button>
         )}
       </div>
+
+      {/* Date filter */}
+      <select
+        value={dateRange}
+        onChange={(e) => handleDateChange(e.target.value)}
+        className="border rounded px-3 py-2"
+      >
+        <option value="all">All time</option>
+        <option value="7days">Last 7 days</option>
+        <option value="30days">Last 30 days</option>
+        <option value="2months">Last 2 months</option>
+        <option value="6months">Last 6 months</option>
+        <option value="1year">Last year</option>
+      </select>
 
       {/* Tag buttons */}
       <div className="flex gap-2 flex-wrap">
