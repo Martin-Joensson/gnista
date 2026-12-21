@@ -26,7 +26,7 @@ export const InspirationDetailPage = () => {
 
   console.log(post);
   const sourceStyles =
-    post.sourceType === "ai"
+    post.sourceType === "gnista"
       ? "bg-gnista-orange text-near-white"
       : "bg-gnista-blue text-near-white";
 
@@ -52,7 +52,8 @@ export const InspirationDetailPage = () => {
         )}
 
         <p
-         className={`absolute font-heading-1 uppercase top-0 right-0 text-fluid-xl p-5 rounded-l-full flex items-center justify-center ${sourceStyles}`}>
+          className={`absolute font-heading-1 uppercase top-0 right-0 text-fluid-xl p-5 rounded-l-full flex items-center justify-center ${sourceStyles}`}
+        >
           Källa: {post.sourceType}
         </p>
       </div>
@@ -63,8 +64,16 @@ export const InspirationDetailPage = () => {
 
       <div className="flex gap-2 justify-between">
         <p className="text-fluid-sm text-contrast">Användare: {post.userId}</p>
-        <p className="text-fluid-sm text-contrast">Skapad: {post.createdAt}</p>
-        {post.editedAt && <p className="text-fluid-sm text-contrast">Ändrad: {post.editedAt}</p>}
+
+        <p className="text-fluid-sm text-contrast">
+          Skapad: {new Date(post.createdAt).toLocaleDateString("sv-SE")}
+        </p>
+
+        {post.editedAt && (
+          <p className="text-fluid-sm text-contrast">
+            Ändrad: {new Date(post.editedAt).toLocaleDateString("sv-SE")}
+          </p>
+        )}
       </div>
 
       {post.content && <p>{post.content}</p>}
