@@ -62,7 +62,7 @@ export const Card = ({ post }: CardProps) => {
           {(content || externalUrl) && (
             <div className="flex flex-col gap-4 p-4">
               {content && (
-                <p className="text-fluid-md text-near-black">{content}</p>
+                <p className="text-fluid-md text-text">{content}</p>
               )}
 
               {externalUrl && (
