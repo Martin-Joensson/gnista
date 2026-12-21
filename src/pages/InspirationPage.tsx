@@ -47,7 +47,7 @@ export const InspirationPage = () => {
     <>
       <PostFilter posts={posts} onFilterChange={handleFilterChange} />
       <p className="text-sm text-gray-500 my-3">
-        Showing {filteredPosts.length} of {posts.length} posts
+        Visar {filteredPosts.length} av {posts.length}
       </p>
       <MasonryGrid posts={filteredPosts} />
     </>
