@@ -25,7 +25,7 @@ export const Card = ({ post }: CardProps) => {
   const fallbackBackground = getFallbackBackground(id);
 
   return (
-    <Link to={`/inspirations/${id}`}>
+    <Link to={`/inspirations/${id}`} aria-label={`View ${title}`}>
       <article className="@container ">
         <div className="overflow-hidden hover:translate-x-1 hover:translate-y-1 transition-all duration-200 hover:border-pop rounded-2xl border border-contrast bg-surface">
           {/* Image section */}
