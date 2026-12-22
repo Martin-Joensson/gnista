@@ -2,8 +2,8 @@
   "compilerOptions": {
 
     "target": "es2023",
-    "module": "nodenext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "rootDir": "./src",
     "outDir": "./dist",
 
