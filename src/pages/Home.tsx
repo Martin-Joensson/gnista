@@ -16,6 +16,12 @@ export const Home = () => {
           Styles
         </button>
       </Link>
+
+      <Link to="/demo-api">
+        <button className="hover:bg-contrast hover:cursor-pointer border-2 border-sage px-4 py-1 rounded-2xl bg-surface text-near-black">
+          Demo API
+        </button>
+      </Link>
     </div>
   );
 };
