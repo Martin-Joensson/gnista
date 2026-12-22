@@ -1,6 +1,6 @@
 import express from "express";
-import greet from "./greet.js";
-import getData from "./get-data.js";
+import greet from "./greet.ts";
+import getData from "./get-data.ts";
 
 const app = express();
 app.use(express.json());

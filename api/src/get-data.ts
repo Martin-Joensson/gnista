@@ -7,7 +7,8 @@ export default async function getData(url: string): Promise<string> {
 
     const result = await response.json();
     return result;
-  } catch (error) {
+  } catch (err) {
+    const error = err as Error;
     console.error(error.message);
     return "";
   }
