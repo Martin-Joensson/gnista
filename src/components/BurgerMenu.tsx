@@ -79,7 +79,8 @@ export const BurgerMenu = () => {
           className="w-8 h-8"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="5"
+          strokeLinecap="round"
           aria-hidden="true"
         >
           <path d="M3 6h18M3 12h18M3 18h18" />
@@ -114,7 +115,30 @@ export const BurgerMenu = () => {
             aria-label="Close navigation menu"
             className="text-pop text-3xl"
           >
-            &times;
+            <svg
+              viewBox="0 0 40 40"
+              className="h-9 w-9 rotate-45 hover:cursor-pointer"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect
+                x="14"
+                y="2"
+                width="12"
+                height="36"
+                rx="6"
+                fill="currentColor"
+              />
+
+              <rect
+                x="2"
+                y="14"
+                width="36"
+                height="12"
+                rx="6"
+                fill="currentColor"
+              />
+            </svg>
           </button>
         </div>
 

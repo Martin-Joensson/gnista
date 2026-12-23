@@ -7,7 +7,7 @@ function App() {
     <BrowserRouter>
       <div>
         <Header />
-        <main className="grow p-4">
+        <main className="grow p-4 pb-38 md:pb-0">
           <ContentRoutes />
         </main>
       </div>
