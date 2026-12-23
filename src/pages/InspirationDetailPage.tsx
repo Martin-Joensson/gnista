@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import type { InspirationPost } from "../types/types";
-import { getInspirationPostById } from "../utils/inspirationService";
 
 export const InspirationDetailPage = () => {
   const { id } = useParams();
@@ -13,10 +12,15 @@ export const InspirationDetailPage = () => {
   useEffect(() => {
     if (!id) return;
 
-    getInspirationPostById(id)
-      .then((result) => {
-        setPost(result ?? null);
+    fetch(`/api/inspiration/${id}`)
+      .then((response) => {
+        if (!response.ok) throw new Error("Request failed");
+        return response.json();
       })
+      .then((data: { inspiration: InspirationPost }) =>
+        setPost(data.inspiration),
+      )
+      .catch(console.error)
       .finally(() => setLoading(false));
   }, [id]);
 
@@ -24,7 +28,6 @@ export const InspirationDetailPage = () => {
 
   if (!post) return <p>Post not found.</p>;
 
-  console.log(post);
   const sourceStyles =
     post.sourceType === "gnista"
       ? "bg-gnista-orange text-near-white"
