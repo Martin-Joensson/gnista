@@ -14,7 +14,7 @@ model Inspiration {
   content     String?
   imageUrl    String?
   externalUrl String?
-  sourceType  Int
+  sourceType  String
   tags        String[]
   createdAt   DateTime @default(now()) @db.Timestamptz(6)
   editedAt    DateTime @default(now()) @db.Timestamptz(6)
