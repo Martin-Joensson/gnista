@@ -12,3 +12,10 @@ export async function findInspiration() {
   const inspiration = await prisma.inspiration.findMany();
   return inspiration;
 }
+
+export async function findInspirationById(id: string) {
+  const inspiration = await prisma.inspiration.findUnique({
+    where: { id: id },
+  });
+  return inspiration;
+}
