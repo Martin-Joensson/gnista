@@ -7,3 +7,8 @@ export async function createInspiration(inspiration: InspirationCreateInput[]) {
   });
   return createInspiration;
 }
+
+export async function findInspiration() {
+  const inspiration = await prisma.inspiration.findMany();
+  return inspiration;
+}

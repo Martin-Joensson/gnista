@@ -1,11 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MasonryGrid } from "../components/MasonaryGrid";
-import data from "../../data/mock-data.json";
 import PostFilter from "../components/PostFilter";
 import type { InspirationPost } from "../types/types";
 
 export const InspirationPage = () => {
-  const posts: InspirationPost[] = data.inspirationPosts;
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    fetch("/api/inspiration")
+      .then((response) => {
+        if (!response.ok) throw new Error("Request failed");
+        return response.json();
+      })
+      .then((data: { inspiration: InspirationPost[] }) =>
+        setPosts(data.inspiration),
+      )
+      .catch(console.error);
+  }, []);
 
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [dateRange, setDateRange] = useState("all");
