@@ -27,5 +27,5 @@ dist-ssr
 .env*
 
 # Prisma
-/api/generated/prisma
+/api/src/generated/prisma
 
