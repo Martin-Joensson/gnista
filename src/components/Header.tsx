@@ -5,7 +5,7 @@ import { BurgerMenu } from "./BurgerMenu";
 
 export const Header = () => {
   return (
-    <header className="bg-surface mb-10 ">
+    <header className="bg-surface mb-10 sticky top-0 z-50 ">
       <div className="max-w-5xl flex items-center justify-between px-8 py-4 m-auto">
         <h1
           aria-label="Gnista"
@@ -15,9 +15,11 @@ export const Header = () => {
             src={logo}
             alt=""
             aria-hidden="true"
-            className="w-[1.25em] h-auto"
+            className="w-[1.25em] min-w-12 m-2 md:m-0 h-auto"
           />
-          <span aria-hidden="true">nista</span>
+          <span className="hidden md:block" aria-hidden="true">
+            nista
+          </span>
         </h1>
 
         <NavLinks
