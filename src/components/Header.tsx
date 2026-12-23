@@ -5,15 +5,23 @@ import { BurgerMenu } from "./BurgerMenu";
 
 export const Header = () => {
   return (
-    <header className="bg-surface mb-10">
+    <header className="bg-surface mb-10 ">
       <div className="max-w-5xl flex items-center justify-between px-8 py-4 m-auto">
-        <h1 className="text-fluid-2xl font-heading-1 font-bold text-pop flex items-center ">
-          <img src={logo} alt="" className="w-20" />
-          <span className="">nista</span>
+        <h1
+          aria-label="Gnista"
+          className="flex items-center font-heading-1 font-bold text-pop text-[clamp(2rem,5vw,4rem)]"
+        >
+          <img
+            src={logo}
+            alt=""
+            aria-hidden="true"
+            className="w-[1.25em] h-auto"
+          />
+          <span aria-hidden="true">nista</span>
         </h1>
-        <BurgerMenu />
+
         <NavLinks
-          className="flex gap-4"
+          className="gap-4 hidden md:flex"
           linkClassName="hover:bg-contrast hover:cursor-pointer border-2 border-sage px-4 py-1 rounded-2xl bg-surface text-text"
         />
         <Link
@@ -45,6 +53,9 @@ export const Header = () => {
             />
           </svg>
         </Link>
+        <div className="md:hidden">
+          <BurgerMenu />
+        </div>
       </div>
     </header>
   );
