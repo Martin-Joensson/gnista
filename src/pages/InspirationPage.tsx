@@ -15,6 +15,14 @@ export const InspirationPage = () => {
     setDateRange(range);
   };
 
+  const handleTagClick = (tag: string) => {
+    const updatedTags = selectedTags.includes(tag)
+      ? selectedTags.filter((t) => t !== tag)
+      : [...selectedTags, tag];
+
+    setSelectedTags(updatedTags);
+  };
+
   const filteredPosts = posts.filter((post) => {
     // Tag filtering
     const matchesTags =
@@ -45,11 +53,15 @@ export const InspirationPage = () => {
 
   return (
     <>
-      <PostFilter posts={posts} onFilterChange={handleFilterChange} />
+      <PostFilter
+        posts={posts}
+        selectedTags={selectedTags}
+        onFilterChange={handleFilterChange}
+      />
       <p className="text-sm text-contrast my-3">
         Visar {filteredPosts.length} av {posts.length}
       </p>
-      <MasonryGrid posts={filteredPosts} />
+      <MasonryGrid posts={filteredPosts} onTagClick={handleTagClick} />
     </>
   );
 };

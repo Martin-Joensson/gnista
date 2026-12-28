@@ -3,13 +3,21 @@ import type { InspirationPost } from "../types/types";
 
 interface PostFilterProps {
   posts: InspirationPost[];
+  selectedTags: string[];
   onFilterChange: (tags: string[], dateRange: string) => void;
 }
 
-function PostFilter({ posts, onFilterChange }: PostFilterProps) {
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
-    const [searchQuery, setSearchQuery] = useState("");
-      const [dateRange, setDateRange] = useState("all");
+function PostFilter({ posts, selectedTags, onFilterChange }: PostFilterProps) {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [dateRange, setDateRange] = useState("all");
+
+  const toggleTag = (tag: string) => {
+    const updatedTags = selectedTags.includes(tag)
+      ? selectedTags.filter((t) => t !== tag)
+      : [...selectedTags, tag];
+
+    onFilterChange(updatedTags, dateRange);
+  };
 
   const allTags = [...new Set(posts.flatMap((post) => post.tags))];
 
@@ -18,23 +26,13 @@ function PostFilter({ posts, onFilterChange }: PostFilterProps) {
     tag.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
-  const toggleTag = (tag: string) => {
-    const updatedTags = selectedTags.includes(tag)
-      ? selectedTags.filter((t) => t !== tag)
-      : [...selectedTags, tag];
 
-    setSelectedTags(updatedTags);
-    onFilterChange(updatedTags, dateRange);
-  };
-    
-    
   const handleDateChange = (value: string) => {
     setDateRange(value);
     onFilterChange(selectedTags, value);
   };
 
   const clearFilters = () => {
-    setSelectedTags([]);
     setDateRange("all");
     setSearchQuery("");
     onFilterChange([], "all");

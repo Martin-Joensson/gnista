@@ -4,8 +4,9 @@ import { Card } from "./Card";
 
 interface MasonryGridProps {
   posts: InspirationPost[];
+  onTagClick: (tag: string) => void;
 }
-export function MasonryGrid({ posts }: MasonryGridProps) {
+export function MasonryGrid({ posts, onTagClick }: MasonryGridProps) {
   return (
     <Masonry
       items={posts}
@@ -15,8 +16,9 @@ export function MasonryGrid({ posts }: MasonryGridProps) {
         media: [640, 1024, 1280, 1600],
         useBalancedLayout: true,
       }}
-      render={(post) => <Card key={post.id} post={post} />}
+      render={(post) => (
+        <Card key={post.id} post={post} onTagClick={onTagClick} />
+      )}
     />
   );
 }
-
