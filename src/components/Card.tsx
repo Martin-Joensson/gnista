@@ -19,8 +19,21 @@ const getFallbackBackground = (id: string) => {
   return fallbackBackgrounds[hash % fallbackBackgrounds.length];
 };
 
+const formatDate = (date: string | Date) => {
+  return new Date(date).toLocaleDateString("sv-SE");
+};
+
 export const Card = ({ post }: CardProps) => {
-  const { id, title, content, imageUrl, externalUrl, tags } = post;
+  const {
+    id,
+    title,
+    content,
+    imageUrl,
+    externalUrl,
+    tags,
+    createdAt,
+    editedAt,
+  } = post;
 
   const fallbackBackground = getFallbackBackground(id);
 
@@ -55,15 +68,17 @@ export const Card = ({ post }: CardProps) => {
                 {title}
               </h2>
             </div>
+            <div className="flex justify-between text-fluid-sm text-accent pb-2 px-4">
+              {createdAt && <p>Skapad: {formatDate(createdAt)}</p>}
+              {editedAt && <p> Ändrad:{formatDate(editedAt)}</p>}
+            </div>
             <hr className="w-full mb-3 border-2 border-gnista-orange" />
           </header>
 
           {/* Content section */}
           {(content || externalUrl) && (
             <div className="flex flex-col gap-4 p-4">
-              {content && (
-                <p className="text-fluid-md text-text">{content}</p>
-              )}
+              {content && <p className="text-fluid-md text-text">{content}</p>}
 
               {externalUrl && (
                 <a
