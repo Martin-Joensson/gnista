@@ -26,18 +26,26 @@ export const Card = ({ post }: CardProps) => {
 
   return (
     <Link to={`/inspirations/${id}`} aria-label={`View ${title}`}>
-      <article className="@container ">
+      <article className="@container">
         <div className="overflow-hidden hover:translate-x-1 hover:translate-y-1 transition-all duration-200 hover:border-pop rounded-2xl border border-contrast bg-surface">
-          {/* Image section */}
           <header
-            className="flex min-h-60 flex-col h-full justify-between bg-cover bg-center  bg-no-repeat"
+            className="relative flex min-h-60 flex-col h-full justify-between overflow-hidden bg-cover bg-center bg-no-repeat"
             style={{
-              backgroundImage: imageUrl
-                ? `linear-gradient(to top, rgb(0 0 0 / 0.7), transparent 90%), url("${imageUrl}")`
-                : fallbackBackground,
+              background: !imageUrl ? fallbackBackground : undefined,
             }}
           >
-            <div className="flex flex-col justify-between min-h-60">
+            {/* Lazy-loaded image */}
+            {imageUrl && (
+              <img
+                src={imageUrl}
+                alt={title}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            )}    
+            <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
+            <div className="relative z-10 flex flex-col justify-between min-h-60">
               {/* Tags */}
               <div className="flex flex-wrap gap-1 p-2">
                 {tags.map((tag) => (
@@ -55,15 +63,14 @@ export const Card = ({ post }: CardProps) => {
                 {title}
               </h2>
             </div>
-            <hr className="w-full mb-3 border-2 border-gnista-orange" />
+
+            <hr className="relative z-10 w-full mb-3 border-2 border-gnista-orange" />
           </header>
 
           {/* Content section */}
           {(content || externalUrl) && (
             <div className="flex flex-col gap-4 p-4">
-              {content && (
-                <p className="text-fluid-md text-text">{content}</p>
-              )}
+              {content && <p className="text-fluid-md text-text">{content}</p>}
 
               {externalUrl && (
                 <a
