@@ -1,21 +1,52 @@
-import type { InspirationCreateInput } from "./generated/prisma/models";
+import { PostType } from "./generated/prisma/enums";
+import type { PostCreateManyInput } from "./generated/prisma/models";
 import { prisma } from "./lib/prisma";
 
-export async function createInspiration(inspiration: InspirationCreateInput[]) {
-  const createInspiration = await prisma.inspiration.createMany({
-    data: inspiration,
+export async function createPosts(posts: PostCreateManyInput[]) {
+  const createPosts = await prisma.post.createMany({
+    data: posts,
   });
-  return createInspiration;
+  return createPosts;
 }
 
-export async function findInspiration() {
-  const inspiration = await prisma.inspiration.findMany();
-  return inspiration;
+export async function findCourses() {
+  const courses = await prisma.post.findMany({
+    where: { type: PostType.COURSE },
+    include: {
+      tags: true,
+      course: { include: { courseDates: true } },
+    },
+  });
+  return courses;
 }
 
-export async function findInspirationById(id: string) {
-  const inspiration = await prisma.inspiration.findUnique({
+export async function findInspirations() {
+  const inspirations = await prisma.post.findMany({
+    where: { type: PostType.INSPIRATION },
+    include: { tags: true },
+  });
+  return inspirations;
+}
+
+export async function findPosts() {
+  const posts = await prisma.post.findMany({
+    include: { tags: true, course: true },
+  });
+  return posts;
+}
+
+export async function findPostById(id: string) {
+  const post = await prisma.post.findUnique({
     where: { id: id },
+    include: {
+      tags: true,
+      course: { include: { courseDates: true } },
+    },
   });
-  return inspiration;
+  return post;
+}
+
+export async function findTags() {
+  const tags = await prisma.tag.findMany();
+  return tags;
 }
