@@ -1,6 +1,7 @@
 import express from "express";
 import greet from "./greet.ts";
 import getData from "./get-data.ts";
+import { findInspiration, findInspirationById } from "./database.ts";
 
 const app = express();
 app.use(express.json());
@@ -19,6 +20,24 @@ app.get("/api/fetch", async (req, res, next) => {
     const name = String(req.query.name ?? "");
     const message = await getData(name);
     res.json({ message });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get("/api/inspiration", async (_req, res, next) => {
+  try {
+    const inspiration = await findInspiration();
+    res.json({ inspiration });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get("/api/inspiration/:id", async (req, res, next) => {
+  try {
+    const inspiration = await findInspirationById(req.params.id);
+    res.json({ inspiration });
   } catch (error) {
     next(error);
   }
