@@ -97,7 +97,7 @@ export const BurgerMenu = () => {
       />
 
       {/* Drawer */}
-      <aside
+      <nav
         ref={menuRef}
         id="mobile-navigation"
         role="dialog"
@@ -105,11 +105,16 @@ export const BurgerMenu = () => {
         aria-label="Mobile navigation"
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`fixed top-0 right-0 z-50 h-dvh w-72 max-w-[85vw] bg-surface shadow-xl p-8 transition-transform duration-300 ${
+        className={`fixed top-0 right-0 z-50 h-dvh w-72  flex flex-col justify-end max-w-[85vw] bg-surface shadow-xl  py-10 px-12 transition-transform duration-300 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex justify-end mb-12">
+        <NavLinks
+          className="flex flex-col gap-6"
+          linkClassName="text-2xl text-text hover:text-pop"
+          onNavigate={closeMenu}
+        />
+        <div className="flex justify-end mt-12">
           <button
             onClick={closeMenu}
             aria-label="Close navigation menu"
@@ -141,13 +146,7 @@ export const BurgerMenu = () => {
             </svg>
           </button>
         </div>
-
-        <NavLinks
-          className="flex flex-col gap-6"
-          linkClassName="text-2xl text-text hover:text-pop"
-          onNavigate={closeMenu}
-        />
-      </aside>
+      </nav>
     </>
   );
 };
