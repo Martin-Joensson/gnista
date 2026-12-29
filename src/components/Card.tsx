@@ -3,6 +3,7 @@ import type { InspirationPost } from "../types/types";
 
 interface CardProps {
   post: InspirationPost;
+  onTagClick: (tag: string) => void;
 }
 
 const fallbackBackgrounds = [
@@ -23,7 +24,7 @@ const formatDate = (date: string | Date) => {
   return new Date(date).toLocaleDateString("sv-SE");
 };
 
-export const Card = ({ post }: CardProps) => {
+export const Card = ({ post, onTagClick }: CardProps) => {
   const {
     id,
     title,
@@ -62,12 +63,19 @@ export const Card = ({ post }: CardProps) => {
               {/* Tags */}
               <div className="flex flex-wrap gap-1 p-2">
                 {tags.map((tag) => (
-                  <span
+                  <button
                     key={tag}
-                    className="rounded-2xl border border-contrast bg-near-black px-3 py-1 text-center text-fluid-sm uppercase text-near-white"
+                    type="button"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onTagClick(tag);
+                    }}
+                    className="relative z-20 rounded-2xl border border-contrast bg-near-black px-3 py-1 text-center text-fluid-sm uppercase text-near-white hover:bg-contrast transition-colors"
                   >
                     {tag}
-                  </span>
+                  </button>
                 ))}
               </div>
 
