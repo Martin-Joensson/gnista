@@ -1,9 +1,23 @@
 import { prisma } from "./lib/prisma";
-import { createInspiration } from "./database";
+import { createPosts } from "./database";
 import { inspirationPosts } from "../../data/mock-data.json";
+import type { PostCreateManyInput } from "./generated/prisma/models";
+import { PostType, SourceType } from "./generated/prisma/enums";
 
 async function main() {
-  const create = createInspiration(inspirationPosts);
+  const posts: PostCreateManyInput[] = inspirationPosts.map((p) => {
+    const sourceMap = new Map([
+      ["user", SourceType.USER],
+      ["gnista", SourceType.GNISTA],
+    ]);
+    const post = {
+      ...p,
+      type: PostType.INSPIRATION,
+      sourceType: sourceMap.get(p.sourceType),
+    };
+    return post;
+  });
+  const create = createPosts(posts);
   console.log(create);
 }
 
