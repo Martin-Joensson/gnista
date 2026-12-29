@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Inspiration {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String   @db.Uuid
+  title       String?
+  content     String?
+  imageUrl    String?
+  externalUrl String?
+  sourceType  String
+  tags        String[]
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+  editedAt    DateTime @default(now()) @db.Timestamptz(6)
+}
