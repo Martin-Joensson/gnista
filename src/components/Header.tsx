@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import logo from "../../public/favicon.svg";
+import logo from "/favicon.svg";
 import { NavLinks } from "./NavLinks";
 import { BurgerMenu } from "./BurgerMenu";
 
