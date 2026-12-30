@@ -81,11 +81,11 @@ function PostFilter({ posts, selectedTags, onFilterChange }: PostFilterProps) {
           onClick={clearFilters}
           className={
             selectedTags.length === 0
-              ? "active border px-2 py-1 rounded hover:bg-contrast"
-              : " px-2 py-1 rounded hover:bg-contrast"
+              ? "active border px-2 py-1 rounded hover:bg-contrast "
+              : " px-2 py-1 rounded hover:bg-contrast bg-gnista-orange"
           }
         >
-          All
+          Alla
         </button>
 
         {filteredTags.map((tag) => (

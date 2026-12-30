@@ -57,7 +57,7 @@ export const Card = ({ post, onTagClick }: CardProps) => {
                 decoding="async"
                 className="absolute inset-0 w-full h-full object-cover"
               />
-            )}    
+            )}
             <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
             <div className="relative z-10 flex flex-col justify-between min-h-60">
               {/* Tags */}
@@ -97,15 +97,17 @@ export const Card = ({ post, onTagClick }: CardProps) => {
               {content && <p className="text-fluid-md text-text">{content}</p>}
 
               {externalUrl && (
-                <a
-                  href={externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.open(externalUrl, "_blank", "noopener,noreferrer");
+                  }}
                   className="link self-end p-2 font-heading-1 text-sm text-contrast"
                 >
                   External Link →
-                </a>
+                </button>
               )}
             </div>
           )}
