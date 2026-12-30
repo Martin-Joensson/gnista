@@ -1,12 +1,40 @@
 import { PostType } from "./generated/prisma/enums";
-import type { PostCreateManyInput } from "./generated/prisma/models";
+import type { PostCreateInput } from "./generated/prisma/models";
 import { prisma } from "./lib/prisma";
 
-export async function createPosts(posts: PostCreateManyInput[]) {
-  const createPosts = await prisma.post.createMany({
-    data: posts,
+export async function createPosts(posts: PostCreateInput[]) {
+  await prisma.$transaction(
+    async (tx) => {
+      for (const post of posts) {
+        await tx.post.create({
+          data: post,
+          include: {
+            user: true,
+            tags: {
+              include: {
+                tag: true,
+              },
+            },
+          },
+        });
+      }
+    },
+    { timeout: 30_000 },
+  );
+}
+
+export async function createPost(post: PostCreateInput) {
+  await prisma.post.create({
+    data: post,
+    include: {
+      user: true,
+      tags: {
+        include: {
+          tag: true,
+        },
+      },
+    },
   });
-  return createPosts;
 }
 
 export async function findCourses() {
