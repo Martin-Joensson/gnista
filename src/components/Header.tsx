@@ -5,7 +5,7 @@ import { BurgerMenu } from "./BurgerMenu";
 
 export const Header = () => {
   return (
-    <header className="bg-surface md:mb-10 fixed bottom-0 left-0 w-full md:sticky md:top-0 md:bottom-auto z-50">
+    <header className="bg-surface border-t-2 md:border-b-2 md:border-t-0 border-accent md:mb-10 fixed bottom-0 left-0 w-full md:sticky md:top-0 md:bottom-auto z-50">
       <div className="max-w-5xl flex items-center justify-between px-8 py-4 m-auto">
         <Link to="/">
           <h1
@@ -32,11 +32,11 @@ export const Header = () => {
         {/* Link to Create post futher down the line */}
         <Link
           to="/inspiration"
-          className="h-20 w-20 rotate-45 -translate-y-10 md:translate-y-10 flex items-center justify-center rounded-3xl bg-pop text-near-white hover:bg-pop/85 hover:cursor-pointer"
+          className="h-20 w-20 rotate-45 -translate-y-10 md:translate-y-10 flex items-center justify-center rounded-3xl bg-pop text-near-white hover:border-2 hover:cursor-pointer"
         >
           <svg
             viewBox="0 0 40 40"
-            className="h-9 w-9 rotate-45 hover:animate-spin"
+            className="h-9 w-9 rotate-45"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >

@@ -4,7 +4,7 @@ import { NavLinks } from "./NavLinks";
 export const BurgerMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const menuRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   // Handle body scrolling, keyboard events and focus
@@ -97,7 +97,7 @@ export const BurgerMenu = () => {
       />
 
       {/* Drawer */}
-      <nav
+      <div
         ref={menuRef}
         id="mobile-navigation"
         role="dialog"
@@ -146,7 +146,7 @@ export const BurgerMenu = () => {
             </svg>
           </button>
         </div>
-      </nav>
+      </div>
     </>
   );
 };
