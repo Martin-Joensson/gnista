@@ -1,7 +1,7 @@
-import type { InspirationPost } from "../types/types";
+import type { Post } from "../types/types";
 
 interface InspirationViewCardsProps {
-  posts: InspirationPost[];
+  posts: Post[];
 }
 
 export default function InspirationViewCards({
@@ -17,7 +17,7 @@ export default function InspirationViewCards({
 }
 
 interface CardProps {
-  post: InspirationPost;
+  post: Post;
 }
 
 function Card({ post }: CardProps) {

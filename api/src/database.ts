@@ -41,7 +41,7 @@ export async function findCourses() {
   const courses = await prisma.post.findMany({
     where: { type: PostType.COURSE },
     include: {
-      tags: true,
+      tags: { include: { tag: { select: { name: true } } } },
       course: { include: { courseDates: true } },
     },
   });
@@ -51,27 +51,37 @@ export async function findCourses() {
 export async function findInspirations() {
   const inspirations = await prisma.post.findMany({
     where: { type: PostType.INSPIRATION },
-    include: { tags: true },
+    include: {
+      tags: { include: { tag: { select: { name: true } } } },
+    },
   });
   return inspirations;
 }
 
 export async function findPosts() {
   const posts = await prisma.post.findMany({
-    include: { tags: true, course: true },
+    include: {
+      tags: { select: { tagName: true } },
+      course: { include: { courseDates: true } },
+    },
   });
-  return posts;
+  const flattened = posts.map(({ tags, ...post }) => ({
+    ...post,
+    tags: tags.map((tag) => tag.tagName),
+  }));
+  return flattened;
 }
 
 export async function findPostById(id: string) {
   const post = await prisma.post.findUnique({
     where: { id: id },
     include: {
-      tags: true,
+      tags: { select: { tagName: true } },
       course: { include: { courseDates: true } },
     },
   });
-  return post;
+  const flattened = { ...post, tags: post?.tags.map((tag) => tag.tagName) };
+  return flattened;
 }
 
 export async function findTags() {
