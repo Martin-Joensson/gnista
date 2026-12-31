@@ -61,7 +61,7 @@ model Course {
   teacher      String?
   price        Float?
   hours        Float?
-  pricePerHour Float?       @default(dbgenerated())
+  pricePerHour Float?       @default(dbgenerated("(price / hours)")) @db.Real
   courseDates  CourseDate[]
 }
 
