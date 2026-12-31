@@ -63,11 +63,13 @@ export async function findPosts() {
     include: {
       tags: { select: { tagName: true } },
       course: { include: { courseDates: true } },
+      user: { select: { type: true } },
     },
   });
-  const flattened = posts.map(({ tags, ...post }) => ({
+  const flattened = posts.map(({ tags, user, ...post }) => ({
     ...post,
     tags: tags.map((tag) => tag.tagName),
+    sourceType: user.type,
   }));
   return flattened;
 }
@@ -78,9 +80,14 @@ export async function findPostById(id: string) {
     include: {
       tags: { select: { tagName: true } },
       course: { include: { courseDates: true } },
+      user: { select: { type: true } },
     },
   });
-  const flattened = { ...post, tags: post?.tags.map((tag) => tag.tagName) };
+  const flattened = {
+    ...post,
+    tags: post?.tags.map((tag) => tag.tagName),
+    sourceType: post?.user.type,
+  };
   return flattened;
 }
 

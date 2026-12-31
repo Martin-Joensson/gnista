@@ -21,7 +21,7 @@ model Inspiration {
 }
 
 model Post {
-  id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   type        PostType
   author      String?
   title       String?
@@ -29,19 +29,19 @@ model Post {
   content     String?
   imageUrl    String?
   externalUrl String?
-  sourceType  SourceType
-  userId      String     @db.Uuid
-  createdAt   DateTime   @default(now()) @db.Timestamptz(6)
-  editedAt    DateTime   @updatedAt @db.Timestamptz(6)
+  userId      String    @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  editedAt    DateTime  @updatedAt @db.Timestamptz(6)
   course      Course?
-  user        User       @relation(fields: [userId], references: [id])
+  user        User      @relation(fields: [userId], references: [id])
   tags        PostTag[]
 }
 
 model User {
-  id    String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name  String
-  email String @unique
+  email String   @unique
+  type  UserType @default(USER)
   posts Post[]
 }
 
@@ -83,7 +83,7 @@ enum PostType {
   COURSE
 }
 
-enum SourceType {
+enum UserType {
   USER
   GNISTA
 }
