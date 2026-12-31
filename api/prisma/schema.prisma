@@ -29,23 +29,13 @@ model Post {
   content     String?
   imageUrl    String?
   externalUrl String?
-  sourceType  SourceType @default(dbgenerated())
-  course      Course?
+  sourceType  SourceType
   userId      String     @db.Uuid
-  user        User       @relation(fields: [userId], references: [id])
-  tags        PostTag[]
   createdAt   DateTime   @default(now()) @db.Timestamptz(6)
   editedAt    DateTime   @updatedAt @db.Timestamptz(6)
-}
-
-enum SourceType {
-  USER
-  GNISTA
-}
-
-enum PostType {
-  INSPIRATION
-  COURSE
+  course      Course?
+  user        User       @relation(fields: [userId], references: [id])
+  tags        PostTag[]
 }
 
 model User {
@@ -57,18 +47,18 @@ model User {
 
 model Course {
   postId       String       @id @db.Uuid
-  post         Post         @relation(fields: [postId], references: [id])
   teacher      String?
   price        Float?
   hours        Float?
   pricePerHour Float?       @default(dbgenerated("(price / hours)")) @db.Real
+  post         Post         @relation(fields: [postId], references: [id])
   courseDates  CourseDate[]
 }
 
 model CourseDate {
   courseId String   @db.Uuid
-  course   Course   @relation(fields: [courseId], references: [postId])
   date     DateTime
+  course   Course   @relation(fields: [courseId], references: [postId])
 
   @@id([courseId, date])
 }
@@ -80,10 +70,20 @@ model Tag {
 }
 
 model PostTag {
-  post    Post   @relation(fields: [postId], references: [id])
   postId  String @db.Uuid
-  tag     Tag    @relation(fields: [tagName], references: [name])
   tagName String
+  post    Post   @relation(fields: [postId], references: [id])
+  tag     Tag    @relation(fields: [tagName], references: [name])
 
   @@id([postId, tagName])
+}
+
+enum PostType {
+  INSPIRATION
+  COURSE
+}
+
+enum SourceType {
+  USER
+  GNISTA
 }
