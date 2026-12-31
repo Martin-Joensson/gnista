@@ -1,20 +1,18 @@
 import { useEffect, useState } from "react";
 import { MasonryGrid } from "../components/MasonaryGrid";
 import PostFilter from "../components/PostFilter";
-import type { InspirationPost } from "../types/types";
+import type { Post } from "../types/types";
 
 export const InspirationPage = () => {
   const [posts, setPosts] = useState([]);
 
   useEffect(() => {
-    fetch("/api/inspiration")
+    fetch("/api/posts")
       .then((response) => {
         if (!response.ok) throw new Error("Request failed");
         return response.json();
       })
-      .then((data: { inspiration: InspirationPost[] }) =>
-        setPosts(data.inspiration),
-      )
+      .then((data: { posts: Post[] }) => setPosts(data.posts))
       .catch(console.error);
   }, []);
 

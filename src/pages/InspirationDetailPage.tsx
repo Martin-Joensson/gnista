@@ -1,25 +1,23 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import type { InspirationPost } from "../types/types";
+import type { Post } from "../types/types";
 
 export const InspirationDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const [post, setPost] = useState<InspirationPost | null>(null);
+  const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!id) return;
 
-    fetch(`/api/inspiration/${id}`)
+    fetch(`/api/posts/${id}`)
       .then((response) => {
         if (!response.ok) throw new Error("Request failed");
         return response.json();
       })
-      .then((data: { inspiration: InspirationPost }) =>
-        setPost(data.inspiration),
-      )
+      .then((data: { post: Post }) => setPost(data.post))
       .catch(console.error)
       .finally(() => setLoading(false));
   }, [id]);

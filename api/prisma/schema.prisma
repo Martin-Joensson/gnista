@@ -19,3 +19,71 @@ model Inspiration {
   createdAt   DateTime @default(now()) @db.Timestamptz(6)
   editedAt    DateTime @default(now()) @db.Timestamptz(6)
 }
+
+model Post {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type        PostType
+  author      String?
+  title       String?
+  summary     String?
+  content     String?
+  imageUrl    String?
+  externalUrl String?
+  userId      String    @db.Uuid
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  editedAt    DateTime  @updatedAt @db.Timestamptz(6)
+  course      Course?
+  user        User      @relation(fields: [userId], references: [id])
+  tags        PostTag[]
+}
+
+model User {
+  id    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name  String
+  email String   @unique
+  type  UserType @default(USER)
+  posts Post[]
+}
+
+model Course {
+  postId       String       @id @db.Uuid
+  teacher      String?
+  price        Float?
+  hours        Float?
+  pricePerHour Float?       @default(dbgenerated("(price / hours)")) @db.Real
+  post         Post         @relation(fields: [postId], references: [id])
+  courseDates  CourseDate[]
+}
+
+model CourseDate {
+  courseId String   @db.Uuid
+  date     DateTime
+  course   Course   @relation(fields: [courseId], references: [postId])
+
+  @@id([courseId, date])
+}
+
+model Tag {
+  name  String    @id
+  score Float
+  posts PostTag[]
+}
+
+model PostTag {
+  postId  String @db.Uuid
+  tagName String
+  post    Post   @relation(fields: [postId], references: [id])
+  tag     Tag    @relation(fields: [tagName], references: [name])
+
+  @@id([postId, tagName])
+}
+
+enum PostType {
+  INSPIRATION
+  COURSE
+}
+
+enum UserType {
+  USER
+  GNISTA
+}
